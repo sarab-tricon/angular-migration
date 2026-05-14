@@ -1,12 +1,17 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, afterRender } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  template: `
+    <h1>Angular Migration Test</h1>
+    <p>Testing afterRender migration</p>
+  `,
 })
 export class AppComponent {
-  title = 'angular-migration';
+  constructor() {
+    afterRender(() => {
+      console.log('afterRender executed');
+    });
+  }
 }
